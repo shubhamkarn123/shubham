@@ -1,0 +1,29 @@
+services:
+  - type: cron
+    name: science-facts-script-generator
+    runtime: python
+    plan: starter
+    region: singapore
+    schedule: "30 3 * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.generate
+    autoDeploy: false
+    envVars:
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_MODEL
+        value: gpt-4.1-mini
+      - key: CONTENT_LANGUAGE
+        value: Hindi
+      - key: CONTENT_REGION
+        value: India
+      - key: CHANNEL_NICHE
+        value: Science & Facts
+      - key: VIDEO_STYLE
+        value: Faceless narration
+      - key: SHORTS_PER_DAY
+        value: "3"
+      - key: ENABLE_YOUTUBE_UPLOAD
+        value: "false"
