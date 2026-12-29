@@ -8,7 +8,6 @@ from typing import Any
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from openai import OpenAI
 from pydantic import BaseModel, Field, ValidationError, field_validator, model_validator
 
 load_dotenv()
@@ -95,6 +94,8 @@ def main() -> None:
     api_key = os.getenv("AI_API_KEY", "").strip()
     if not api_key:
         raise SystemExit("AI_API_KEY is missing. Copy .env.example to .env and set it.")
+
+    from openai import OpenAI
 
     client = OpenAI(
         api_key=api_key,
